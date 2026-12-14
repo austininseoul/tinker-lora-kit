@@ -200,6 +200,23 @@ Your frontier agent now gets three native tools:
 - **Anthropic Claude:** `python integrations/anthropic_tool_example.py "Your request..."`
 - **Node / Bun:** import `draftWithLora` or `callTinkerCheckpointDirect` from `integrations/client.mjs`
 
+#### Option C: Agent Skills (`skills/`)
+
+Install the 4 bundled `SKILL.md` skills into Claude Code, Codex, Cursor, or Aside so your coding/reasoning agent knows the full workflow and never misuses a LoRA as an instruction-taker:
+
+| Skill | What it teaches your agent |
+|---|---|
+| [`skills/scan-and-clean-lora-data`](skills/scan-and-clean-lora-data/SKILL.md) | Scan personal exports (Markdown, LinkedIn CSV, X archive, Discord, Slack, `.mbox`), scrub leaks, extract factual Sparks, and split `train.jsonl` / `eval.jsonl`. |
+| [`skills/train-tinker-specialist-lora`](skills/train-tinker-specialist-lora/SKILL.md) | Train a `$0` local ModernBERT CPU judge, run the 3-stage Tinker trainer (SFT -> ReST -> Joint SFT), enforce the Zero-Regression Gate, and export `safetensors`. |
+| [`skills/use-lora-as-frontier-tool`](skills/use-lora-as-frontier-tool/SKILL.md) | Call your trained LoRAs from a frontier LLM via MCP or `/route` using concrete facts only, score checks, and automatic retry. |
+| [`skills/serve-and-debug-tinker-loras`](skills/serve-and-debug-tinker-loras/SKILL.md) | Configure `router.config.json`, run `serve` and `mcp`, test in Tinker Playground (`Reasoning effort = None`), and fix common Tinker API errors. |
+
+Copy `skills/*` into your agent's skills directory (for example `~/.claude/skills/` or `<aside-account>/skills/user/`), or install with:
+
+```bash
+npx skills add austininseoul/tinker-lora-kit
+```
+
 ---
 
 ## Testing Your LoRAs in Tinker Playground
