@@ -80,7 +80,9 @@ tinker-lora scan --source slack     --path ./slack-export --author "U012345" --i
 tinker-lora scan --source mbox      --path ./Sent.mbox --from-email "you@domain.com" --out ./raw_email.jsonl
 ```
 
-Want to try the pipeline immediately without your own exports? Use the included sample file `examples/sample_raw.jsonl`.
+Want to try the full pipeline immediately without your own exports?
+- **Full public demo dataset (336 real scrubbed YouTube comments):** [`examples/youtube_comments_demo/raw.jsonl`](examples/youtube_comments_demo/README.md) — ready for `clean --eval-count 30`, `judge`, and `train` out of the box.
+- **Tiny 8-row smoke test:** `examples/sample_raw.jsonl`.
 
 ### Step 1: Clean, scrub, and extract factual Sparks
 

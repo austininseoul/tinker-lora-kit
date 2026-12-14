@@ -13,6 +13,7 @@ detector_*/
 exported-weights/
 data/
 raw*.jsonl
+!examples/**/*.jsonl
 train.jsonl
 eval.jsonl
 *.safetensors

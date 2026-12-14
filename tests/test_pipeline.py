@@ -19,6 +19,7 @@ from tinker_lora_kit.scan_data import (
     scan_auto,
     scan_csv,
     scan_discord,
+    scan_jsonl,
     scan_markdown,
     scan_mbox,
     scan_slack,
@@ -152,6 +153,31 @@ class TestCleanerAndPresets(unittest.TestCase):
             self.assertEqual(len(train_rows), 6)
             self.assertTrue(all("Spark:" in r["user_prompt"] for r in train_rows))
             self.assertFalse({r["id"] for r in train_rows} & {r["id"] for r in eval_rows})
+
+    def test_public_youtube_comments_demo_dataset(self):
+        demo = Path(__file__).resolve().parent.parent / "examples" / "youtube_comments_demo" / "raw.jsonl"
+        scanned = scan_jsonl(demo)
+        self.assertGreaterEqual(len(scanned), 300)
+        self.assertTrue(all(is_clean(r["text"]) for r in scanned))
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "yt_demo_run"
+            clean_main([
+                "--input",
+                str(demo),
+                "--out-dir",
+                str(out_dir),
+                "--preset",
+                "x_reply",
+                "--heuristic-sparks",
+                "--eval-count",
+                "30",
+            ])
+            train_rows = [json.loads(l) for l in (out_dir / "train.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+            eval_rows = [json.loads(l) for l in (out_dir / "eval.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+            self.assertEqual(len(eval_rows), 30)
+            self.assertGreaterEqual(len(train_rows), 270)
+            self.assertFalse({r["id"] for r in train_rows} & {r["id"] for r in eval_rows})
+            self.assertTrue(all("Parent tweet:" in r["user_prompt"] for r in train_rows))
 
     def test_all_presets_build_prompts(self):
         for name in PRESETS:
