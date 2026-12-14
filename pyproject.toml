@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinker-lora-kit"
+version = "0.1.0"
+description = "End-to-end toolkit to scan your own writing data, train specialist LoRAs on Tinker, grade them with a $0 local CPU judge, and plug them into frontier LLMs via FastAPI and MCP."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Austin Worthington"}
+]
+dependencies = [
+  "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+clean = [
+  "openai>=1.40.0",
+]
+judge = [
+  "openai>=1.40.0",
+  "torch>=2.2.0",
+  "transformers>=4.48.0",
+]
+train = [
+  "tinker",
+  "tinker-cookbook",
+  "openai>=1.40.0",
+  "torch>=2.2.0",
+  "transformers>=4.48.0",
+]
+serve = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "pydantic>=2.7.0",
+  "openai>=1.40.0",
+]
+all = [
+  "tinker",
+  "tinker-cookbook",
+  "openai>=1.40.0",
+  "torch>=2.2.0",
+  "transformers>=4.48.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "pydantic>=2.7.0",
+]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+tinker-lora = "tinker_lora_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

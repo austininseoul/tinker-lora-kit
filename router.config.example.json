@@ -1,0 +1,46 @@
+{
+  "base_model": "thinkingmachines/Inkling-2-Mini",
+  "backend": "oai",
+  "tasks": {
+    "short_tweet": {
+      "preset": "short_tweet",
+      "model": "tinker://YOUR_RUN_ID:train:0/sampler_weights/short-tweet-v1-final",
+      "detector": "",
+      "description": "Short punchy X posts (under 280 chars). Pass only concrete facts in spark.",
+      "default_max_tokens": 220,
+      "default_temperature": 0.72
+    },
+    "linkedin": {
+      "preset": "social_post",
+      "model": "tinker://YOUR_RUN_ID:train:1/sampler_weights/linkedin-v1-final",
+      "detector": "./detector_linkedin_v1",
+      "description": "High-signal LinkedIn posts with strict format rules (arrows, bullets, numbered, stacked_beats, dense_paragraphs).",
+      "default_max_tokens": 1100,
+      "default_temperature": 0.74
+    },
+    "x_reply": {
+      "preset": "x_reply",
+      "model": "tinker://YOUR_RUN_ID:train:1/sampler_weights/x-reply-v1-final",
+      "detector": "./detector_x_reply_v1",
+      "description": "Natural human X replies to a parent tweet with zero links, hashtags, or AI clichés.",
+      "default_max_tokens": 180,
+      "default_temperature": 0.74
+    },
+    "comms": {
+      "preset": "comms",
+      "model": "tinker://YOUR_RUN_ID:train:0/sampler_weights/human-comms-v1-final",
+      "detector": "",
+      "description": "Casual, direct Slack or Discord replies stripped of corporate filler.",
+      "default_max_tokens": 260,
+      "default_temperature": 0.70
+    },
+    "saas_copy": {
+      "preset": "saas_copy",
+      "model": "tinker://YOUR_RUN_ID:train:1/sampler_weights/saas-copy-v1-final",
+      "detector": "./detector_saas_copy_v1",
+      "description": "Crisp SaaS landing-page and product UX copy in sentence case with zero buzzwords.",
+      "default_max_tokens": 350,
+      "default_temperature": 0.65
+    }
+  }
+}

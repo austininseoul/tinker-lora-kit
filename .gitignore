@@ -1,0 +1,37 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+router.config.json
+
+# Training runs, datasets, and model weights
+run_data/
+runs/
+detector_*/
+exported-weights/
+data/
+raw*.jsonl
+train.jsonl
+eval.jsonl
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
